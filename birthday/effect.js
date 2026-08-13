@@ -4,6 +4,27 @@ $(window).load(function(){
 });
 $(document).ready(function(){
 		var vw;
+		function buildBirthdayMessage() {
+			var rawMessage = $('#birthday-message').text().replace(/\r\n/g, '\n').trim();
+			var paragraphs = rawMessage.split(/\n\s*\n/);
+			var $note = $('.paper-note');
+
+			$note.empty();
+			$.each(paragraphs, function(_, paragraph) {
+				var lines = paragraph.split('\n');
+				var $paragraph = $('<p></p>');
+
+				$.each(lines, function(lineIndex, line) {
+					if (lineIndex > 0) {
+						$paragraph.append('<br>');
+					}
+					$paragraph.append(document.createTextNode(line.trim()));
+				});
+
+				$note.append($paragraph);
+			});
+		}
+
 		function centerBalloons() {
 			var windowWidth = $(window).width();
 			var balloonWidth = $('.balloons').first().outerWidth() || 100;
@@ -20,6 +41,27 @@ $(document).ready(function(){
 
 		$(window).resize(centerBalloons);
 		centerBalloons();
+		buildBirthdayMessage();
+
+	function startMusicAndShowDecorate() {
+		var audio = $('.song')[0];
+		if (audio) {
+			var playPromise = audio.play();
+			if (playPromise) {
+				playPromise.catch(function(){});
+			}
+		}
+		$('#bulb_yellow').addClass('bulb-glow-yellow-after');
+		$('#bulb_red').addClass('bulb-glow-red-after');
+		$('#bulb_blue').addClass('bulb-glow-blue-after');
+		$('#bulb_green').addClass('bulb-glow-green-after');
+		$('#bulb_pink').addClass('bulb-glow-pink-after');
+		$('#bulb_orange').addClass('bulb-glow-orange-after');
+		$('body').css('background-color','#000');
+		$('body').addClass('peach-after');
+		$('#play, #turn_on').stop(true, true).hide();
+		$('#bannar_coming').stop(true, true).fadeIn(250);
+	}
 
 	$('#turn_on').click(function(){
 		$('#bulb_yellow').addClass('bulb-glow-yellow');
@@ -29,24 +71,13 @@ $(document).ready(function(){
 		$('#bulb_pink').addClass('bulb-glow-pink');
 		$('#bulb_orange').addClass('bulb-glow-orange');
 		$('body').addClass('peach');
-		$(this).fadeOut('slow').delay(2000).promise().done(function(){
-			$('#play').fadeIn('slow');
-		});
+		$('body').addClass('with-background');
+		$(this).stop(true, true).hide();
+		startMusicAndShowDecorate();
 	});
 	$('#play').click(function(){
-		var audio = $('.song')[0];
-        audio.play();
-        $('#bulb_yellow').addClass('bulb-glow-yellow-after');
-		$('#bulb_red').addClass('bulb-glow-red-after');
-		$('#bulb_blue').addClass('bulb-glow-blue-after');
-		$('#bulb_green').addClass('bulb-glow-green-after');
-		$('#bulb_pink').addClass('bulb-glow-pink-after');
-		$('#bulb_orange').addClass('bulb-glow-orange-after');
-		$('body').css('backgroud-color','#FFF');
-		$('body').addClass('peach-after');
-		$(this).fadeOut('slow', function(){
-			$('#bannar_coming').fadeIn('slow');
-		});
+		$(this).stop(true, true).hide();
+		startMusicAndShowDecorate();
 	});
 
 	$('#bannar_coming').click(function(){
@@ -172,16 +203,27 @@ $(document).ready(function(){
 	
 	$('#story').click(function(){
 		$(this).fadeOut('slow');
+		$('.balloons, #photo_gallery, .bannar').fadeOut('fast');
 		$('.cake').fadeOut('fast').promise().done(function(){
+			buildBirthdayMessage();
 			var $paragraphs = $('.message p');
+			var $note = $('.paper-note');
 			$paragraphs.hide();
+			$note.scrollTop(0);
 			$('.message').fadeIn('slow', function() {
+				$('html, body').animate({
+					scrollTop: Math.max(0, $('.message').offset().top - 24)
+				}, 800);
+
 				function showParagraph(index) {
 					if (index >= $paragraphs.length) {
-						curtainClose();
+						setTimeout(curtainClose, 7000);
 						return;
 					}
-					$paragraphs.eq(index).fadeIn('slow').delay(3000).fadeOut('slow', function() {
+					$paragraphs.eq(index).fadeIn(900, function() {
+						$note.animate({
+							scrollTop: $note[0].scrollHeight
+						}, 500);
 						showParagraph(index + 1);
 					});
 				}

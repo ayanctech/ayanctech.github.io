@@ -1,6 +1,13 @@
 body {
+	margin: 0;
+	min-height: 100vh;
 	/*background-color: #FFDAB9;	*/
 	background-color: #000;
+	background-image: none;
+	background-repeat: no-repeat;
+	background-position: center center;
+	background-size: cover;
+	background-attachment: fixed;
 	-webkit-transition:background-color linear 5s;
 	-moz-transition:background-color linear 5s;
 	-o-transition:background-color linear 5s;
@@ -8,26 +15,124 @@ body {
 	transition:background-color linear 5s;
 	overflow-x:hidden;
 }
+
+body.with-background {
+	background-image: url('sfl.png');
+}
+
+html {
+	height: 100%;
+}
+
+@media (max-width: 992px) {
+	body.with-background {
+		background-image: url('sfl.png');
+		background-attachment: scroll;
+		background-position: center top;
+		background-size: cover;
+	}
+}
+
+@media (max-width: 768px) {
+	body.with-background {
+		background-image: url('pictures/mobilesfl.png');
+		background-position: center top;
+		background-size: cover;
+	}
+}
+
+@media (max-width: 480px) {
+	body.with-background {
+		background-image: url('pictures/mobilesfl.png');
+		background-position: center top;
+		background-size: cover;
+	}
+}
 .container {
 	display: none;
 	position: relative;
 	z-index: 5;
 }
 .message {
-	margin-top: 200px;
+	margin: 80px auto 110px;
 	display: none;
 	text-align: center;
+	position: relative;
+	z-index: 20;
 }
 .message p {
-	font-family: 'Signika', sans-serif;
-	font-size: 30px;
-	text-transform: uppercase;
-	color: #C4515C;
-	text-shadow: 2px 2px 2px #FFF;
+	font-family: "Caveat", "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+	font-size: 25px;
+	line-height: 1.45;
+	color: #29375f;
 	display: none;
-	font-weight: bold;
+	font-weight: 600;
+	text-align: left;
+	margin: 0 0 14px;
+	letter-spacing: 0;
+	text-shadow: 0.4px 0.4px 0 rgba(57, 74, 120, 0.16);
+	transform: rotate(-0.45deg);
+}
+.message p:nth-child(2n) {
+	transform: rotate(0.35deg);
+}
+.message p:nth-child(3n) {
+	margin-left: 10px;
+}
+.message p:last-child {
+	color: #1e2c57;
+	font-size: 30px;
+	font-weight: 700;
 	text-align: center;
-	margin: 0 auto 30px;
+}
+.paper-note {
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	max-width: 720px;
+	max-height: 72vh;
+	margin: 0 auto;
+	padding: 70px 62px 52px 78px;
+	overflow-y: auto;
+	background-color: #f7edca;
+	background-image:
+		linear-gradient(90deg, rgba(196, 67, 57, 0.32) 0 2px, transparent 2px),
+		linear-gradient(rgba(55, 91, 150, 0.18) 1px, transparent 1px),
+		radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.72), transparent 28%),
+		radial-gradient(circle at 78% 84%, rgba(125, 83, 38, 0.13), transparent 34%),
+		linear-gradient(135deg, #fff8dc 0%, #f2dfae 100%);
+	background-position: 54px 0, 0 36px, 0 0, 0 0, 0 0;
+	background-size: auto, 100% 36px, auto, auto, auto;
+	border: 1px solid rgba(104, 70, 25, 0.22);
+	border-radius: 4px;
+	box-shadow: 0 22px 38px rgba(0, 0, 0, 0.34), inset 0 0 34px rgba(122, 88, 37, 0.16);
+	transform: rotate(-1.2deg);
+}
+.paper-note:before,
+.paper-note:after {
+	content: "";
+	position: absolute;
+	pointer-events: none;
+}
+.paper-note:before {
+	top: 18px;
+	left: 50%;
+	width: 110px;
+	height: 28px;
+	background: rgba(243, 222, 158, 0.68);
+	border: 1px solid rgba(119, 88, 42, 0.18);
+	box-shadow: 0 2px 5px rgba(76, 48, 18, 0.18);
+	transform: translateX(-50%) rotate(2deg);
+}
+.paper-note:after {
+	inset: 0;
+	background-image: repeating-linear-gradient(105deg, rgba(89, 59, 20, 0.03) 0 1px, transparent 1px 7px);
+	mix-blend-mode: multiply;
+	z-index: 0;
+}
+.paper-note p {
+	position: relative;
+	z-index: 1;
 }
 .curtain {
 	position: fixed;
@@ -1364,20 +1469,36 @@ audio {
 	margin-top: 50px;
 }
 .message {
-	margin-top: 10px;
+	margin: 80px auto 110px;
 	display: none;
 	text-align: center;
+	position: relative;
+	z-index: 20;
 }
 .message p {
-	font-family: 'Signika', sans-serif;
-	font-size: 30px;
-	text-transform: uppercase;
-	color: #C4515C;
-	text-shadow: 2px 2px 2px #FFF;
+	font-family: "Caveat", "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+	font-size: 25px;
+	line-height: 1.45;
+	color: #29375f;
 	display: none;
-	font-weight: bold;
+	font-weight: 600;
+	text-align: left;
+	margin: 0 0 14px;
+	letter-spacing: 0;
+	text-shadow: 0.4px 0.4px 0 rgba(57, 74, 120, 0.16);
+	transform: rotate(-0.45deg);
+}
+.message p:nth-child(2n) {
+	transform: rotate(0.35deg);
+}
+.message p:nth-child(3n) {
+	margin-left: 10px;
+}
+.message p:last-child {
+	color: #1e2c57;
+	font-size: 30px;
+	font-weight: 700;
 	text-align: center;
-	margin: 0 auto 30px;
 }
 
 
@@ -1416,11 +1537,22 @@ audio {
         top: 20%;
     }
     .message {
-        margin-top: 120px;
+        margin: 70px auto 100px;
     }
     .message p {
-        font-size: 22px;
+        font-size: 21px;
+		line-height: 1.42;
     }
+	.message p:last-child {
+		font-size: 25px;
+	}
+	.paper-note {
+		max-height: 68vh;
+		padding: 58px 28px 36px 42px;
+		background-position: 28px 0, 0 32px, 0 0, 0 0, 0 0;
+		background-size: auto, 100% 32px, auto, auto, auto;
+		transform: rotate(-0.6deg);
+	}
     .navbar .btn {
         padding: 8px 10px;
         font-size: 12px;

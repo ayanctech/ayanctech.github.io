@@ -11,18 +11,79 @@ $(document).ready(function(){
 
 			$note.empty();
 			$.each(paragraphs, function(_, paragraph) {
-				var lines = paragraph.split('\n');
+				var lines = paragraph.split('\n').map(function(line) {
+					return line.trim();
+				});
 				var $paragraph = $('<p></p>');
+				$paragraph.data('lines', lines);
 
 				$.each(lines, function(lineIndex, line) {
 					if (lineIndex > 0) {
 						$paragraph.append('<br>');
 					}
-					$paragraph.append(document.createTextNode(line.trim()));
+					$paragraph.append(document.createTextNode(line));
 				});
 
 				$note.append($paragraph);
 			});
+		}
+
+		function getHandwritingDelay(character) {
+			if (character === ' ') {
+				return 28;
+			}
+			if (/[,.]/.test(character)) {
+				return 140;
+			}
+			if (/[!?]/.test(character)) {
+				return 240;
+			}
+			return 38 + Math.floor(Math.random() * 24);
+		}
+
+		function writeParagraph($paragraph, $note, done) {
+			var lines = $paragraph.data('lines') || [$paragraph.text()];
+			var lineIndex = 0;
+			var charIndex = 0;
+			var textNode;
+
+			$paragraph.empty().show().addClass('writing');
+
+			function startLine() {
+				if (lineIndex >= lines.length) {
+					$paragraph.removeClass('writing');
+					done();
+					return;
+				}
+
+				if (lineIndex > 0) {
+					$paragraph.append('<br>');
+				}
+
+				textNode = document.createTextNode('');
+				$paragraph.append(textNode);
+				charIndex = 0;
+				writeCharacter();
+			}
+
+			function writeCharacter() {
+				var line = lines[lineIndex];
+
+				if (charIndex >= line.length) {
+					lineIndex++;
+					setTimeout(startLine, 420);
+					return;
+				}
+
+				var character = line.charAt(charIndex);
+				textNode.nodeValue += character;
+				charIndex++;
+				$note.scrollTop($note[0].scrollHeight);
+
+				setTimeout(writeCharacter, getHandwritingDelay(character));
+			}
+
+			startLine();
 		}
 
 		function centerBalloons() {
@@ -61,6 +122,10 @@ $(document).ready(function(){
 		$('body').addClass('peach-after');
 		$('#play, #turn_on').stop(true, true).hide();
 		$('#bannar_coming').stop(true, true).fadeIn(250);
+	}
+
+	function showSpecialVideoPrompt() {
+		$('#special_video_section').stop(true, true).fadeIn(600);
 	}
 
 	$('#turn_on').click(function(){
@@ -210,6 +275,8 @@ $(document).ready(function(){
 			var $note = $('.paper-note');
 			$paragraphs.hide();
 			$note.scrollTop(0);
+			$('#special_video_section, #special_video_frame').hide();
+			$('#special_video_button').show();
 			$('.message').fadeIn('slow', function() {
 				$('html, body').animate({
 					scrollTop: Math.max(0, $('.message').offset().top - 24)
@@ -217,19 +284,56 @@ $(document).ready(function(){
 
 				function showParagraph(index) {
 					if (index >= $paragraphs.length) {
-						setTimeout(curtainClose, 7000);
+						setTimeout(showSpecialVideoPrompt, 1200);
 						return;
 					}
-					$paragraphs.eq(index).fadeIn(900, function() {
+					writeParagraph($paragraphs.eq(index), $note, function() {
 						$note.animate({
 							scrollTop: $note[0].scrollHeight
-						}, 500);
-						showParagraph(index + 1);
+						}, 500, function() {
+							setTimeout(function() {
+								showParagraph(index + 1);
+							}, 700);
+						});
 					});
 				}
 
 				showParagraph(0);
 			});
+		});
+	});
+
+	$('#special_video_button').click(function(){
+		var audio = $('.song')[0];
+		var video = $('#special_video')[0];
+
+		if (audio) {
+			audio.pause();
+		}
+
+		$(this).hide();
+		$('#special_video_frame').stop(true, true).css('opacity', 0).show().animate({opacity: 1}, 500);
+
+		if (video) {
+			video.currentTime = 0;
+			var playPromise = video.play();
+			if (playPromise) {
+				playPromise.catch(function(){});
+			}
+		}
+
+	});
+
+	$('#special_video_close').click(function(){
+		var video = $('#special_video')[0];
+
+		if (video) {
+			video.pause();
+			video.currentTime = 0;
+		}
+
+		$('#special_video_frame').stop(true, true).fadeOut(250, function() {
+			$('#special_video_button').fadeIn(250);
 		});
 	});
 });

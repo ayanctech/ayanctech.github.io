@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<title>Beach party 2027</title>
+<meta property="og:title" content="Happy New Year 2027">
+<meta property="og:description" content="You are on the guest list. Turn your sound on.">
+<meta name="theme-color" content="#061f3d">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Outfit:wght@400;600;700&family=Shrikhand&display=swap">
+<style>
+:root{--night:#07304a;--pink:#ff5a8f;--mango:#ffb52e;--sea:#12a9ac;--sand:#ffdfa6;--foam:#fffaf0;--ink:#1d1238}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--foam);color-scheme:light;font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Shrikhand,"Cooper Black",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7.6vw,92px)}h2{font-size:clamp(33px,5vw,54px)}
+p{margin:0;max-width:58ch}
+.in{width:min(1140px,100% - 40px);margin-inline:auto}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+.btn{background:var(--pink);color:var(--ink);font-weight:700;font-size:18px;border-radius:99px;padding:13px 28px;min-height:50px}
+.btn:hover{background:#ff7ba6}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 4px var(--foam)}
+.view{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lights{display:block;width:max(100%,760px);margin-left:min(0px,(100% - 760px)/2);pointer-events:none}
+.lights circle{transition:opacity .12s}
+.on .lights circle:nth-of-type(odd),.on.beat .lights circle:nth-of-type(even){opacity:1}.on .lights circle:nth-of-type(even),.on.beat .lights circle:nth-of-type(odd){opacity:.3}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+#mini{position:fixed;right:16px;bottom:16px;z-index:10;background:var(--ink);color:var(--foam);box-shadow:0 0 0 3px var(--foam)}
+#mini[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:relative;overflow:hidden;background:linear-gradient(#061f3d,#07405c 42%,#a0447f 74%,#ff8a6b 86%)}
+#top .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,300px);gap:30px clamp(30px,7vw,110px);align-items:start;position:relative;z-index:2}
+#top header{padding-top:clamp(18px,4vw,60px)}
+#top header p{font-size:clamp(18px,2vw,22px);margin-top:16px}
+#when{margin:clamp(20px,3vw,34px) 0 22px}
+#when small{display:block;font-size:16px}
+#clock{font:400 clamp(46px,7vw,76px)/1 Shrikhand,Georgia,serif;color:var(--mango);font-variant-numeric:tabular-nums}
+.pass{position:relative;margin-top:36px;background:var(--foam);color:var(--ink);border-radius:20px;padding:34px 14px 18px;transform-origin:50% -120px;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.pass::before{content:"";position:absolute;left:50%;bottom:calc(100% - 20px);width:26px;height:190px;margin-left:-13px;background:var(--pink)}
+.pass::after{content:"";position:absolute;left:50%;top:12px;width:58px;height:11px;margin-left:-29px;border-radius:9px;background:var(--ink)}
+.pass .ph{position:relative;aspect-ratio:4/4.6;border-radius:12px;overflow:hidden;background:var(--sea)}
+.pass strong{display:block;font:400 29px/1.1 Shrikhand,Georgia,serif;margin:14px 4px 4px;overflow-wrap:anywhere}
+.pass p{margin:0 4px;font-size:15px;line-height:1.4}
+.shore{display:block;position:relative;width:max(100%,800px);margin-left:min(0px,(100% - 800px)/2);margin-top:-60px}
+.d{animation:none;transform-box:fill-box;transform-origin:50% 100%}
+.on .d{animation:hop .517s ease-in-out infinite alternate}.on .d:nth-of-type(even){animation-delay:-.26s}
+@keyframes hop{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-13px) rotate(4deg)}}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl .7s ease-in-out infinite alternate}@keyframes fl{to{transform:scale(.9,1.12)}}
+@media(max-width:760px){#top .hero{grid-template-columns:minmax(0,1fr)}.pass{width:min(270px,80%);margin:26px auto 0}.pass::before{height:70px}.shore{margin-top:-20px}}
+</style>
+<section id="top">
+<div data-l="1"></div>
+<div class="in hero">
+<header>
+<h1>Happy New Year<span data-n=", "></span></h1>
+<p>The beach is booked, the lights are up and 2027 is on its way.</p>
+<div id="when"><small id="lab">Doors open in</small><span id="clock">00:00:00</span></div>
+<button class="btn" id="party">Start the party</button>
+</header>
+<div class="pass"><div class="ph" data-p="0"></div><strong data-n="" data-d="Guest of honour"></strong><p>All access: dance floor, snacks and sunrise. Valid for the whole of 2027.</p></div>
+</div>
+<svg class="shore" viewBox="0 0 1200 430" role="img" aria-label="Friends dancing round a bonfire on a moonlit beach with palm trees">
+<circle cx="600" cy="150" r="66" fill="#ffe9b8"/>
+<path d="M0 170h1200v160H0z" fill="#0e7f95"/><path d="M0 170h1200v34H0z" fill="#1593a3"/>
+<g fill="#ffe9b8"><rect x="528" y="178" width="144" height="6" rx="3"/><rect x="556" y="194" width="98" height="6" rx="3"/><rect x="540" y="212" width="126" height="6" rx="3"/><rect x="574" y="230" width="62" height="6" rx="3"/></g>
+<g fill="#4fc0c4"><rect x="120" y="205" width="90" height="5" rx="2"/><rect x="310" y="232" width="120" height="5" rx="2"/><rect x="800" y="214" width="110" height="5" rx="2"/><rect x="1010" y="240" width="80" height="5" rx="2"/></g>
+<g><path d="M130 176h118l-22 24h-76z" fill="#ff5a8f"/><path d="M186 172V88l52 84z" fill="#fffaf0"/><path d="M180 172v-66l-38 66z" fill="#ffb52e"/></g>
+<path d="M0 262c180-34 330 24 560 2s430-38 640 4v162H0z" fill="#fffaf0"/>
+<path d="M0 276c180-34 330 24 560 2s430-38 640 4v148H0z" fill="#ffdfa6"/>
+<path d="M0 352c260-30 520 26 760 4s330-10 440 6v68H0z" fill="#ffcf85"/>
+<g id="palms"></g>
+<g><path d="M1010 244h104v112h-104z" fill="#1d1238"/><path d="M1096 244h18v112h-18z" fill="#0f0822"/><circle cx="1053" cy="318" r="27" fill="#ff5a8f"/><circle cx="1053" cy="318" r="11" fill="#1d1238"/><circle cx="1053" cy="268" r="14" fill="#ffb52e"/><circle cx="1053" cy="268" r="6" fill="#1d1238"/></g>
+<ellipse cx="600" cy="376" rx="150" ry="20" fill="#ffb052"/>
+<g class="fl"><path d="M600 262c10 34 46 48 40 84-4 24-22 32-40 32s-38-10-40-34c-2-24 16-30 20-50 8 8 12 14 12 24 10-14 12-34 8-56z" fill="#ff5a3c"/><path d="M604 306c4 20 20 28 18 48-2 14-12 22-22 22s-22-8-22-22c0-16 12-20 14-32 6 6 6 10 6 16 6-8 8-20 6-32z" fill="#ffd23e"/></g>
+<path d="M556 384l88-14M556 370l88 14" stroke="#6b3a25" stroke-width="13" stroke-linecap="round"/>
+<g id="crew" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+</svg>
+</section>
+
+<style>
+#set{background:var(--pink);color:var(--ink);padding:clamp(48px,7vw,92px) 0}
+#set ol{list-style:none;margin:34px 0 0;padding:0}
+#set li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1.1fr) minmax(0,1fr);gap:4px 24px;align-items:baseline;padding:17px 0;border-top:3px solid var(--ink)}
+#set time{font-weight:700;font-size:19px}#set b{font:400 clamp(25px,3.2vw,38px)/1.1 Shrikhand,Georgia,serif}
+@media(max-width:760px){#set li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="set"><div class="in">
+<h2>Tonight’s line-up</h2>
+<ol>
+<li><time>11:59 pm</time><b>The loud countdown</b><span>Everyone shouts. Nobody is in sync.</span></li>
+<li><time>12:00 am</time><b>Hugs and fireworks</b><span>One phone call home, half of it inaudible.</span></li>
+<li><time>12:15 am</time><b>That one song</b><span>You know the one. Shoes off.</span></li>
+<li><time>3:00 am</time><b>Emergency snacks</b><span>Maggi tastes better with sand in it.</span></li>
+<li><time>First light</time><b>Feet in the water</b><span>First sunrise of 2027, front row.</span></li>
+</ol>
+</div></section>
+
+<style>
+#pics{background:var(--sea);color:var(--ink);padding:0 0 clamp(54px,7vw,96px);overflow:hidden}
+#pics .in>p{margin-top:12px;font-size:19px}#pics h2{margin-top:clamp(26px,4vw,50px)}
+#row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(18px,2.2vw,30px);margin-top:46px}
+.w{position:relative;display:block;width:100%;background:var(--foam);padding:12px 12px 18px;text-align:left;box-shadow:9px 11px 0 #0b7f86;transform:rotate(var(--r));transition:transform .3s}
+.w:hover{transform:rotate(0) translateY(-6px)}
+.w::before{content:"";position:absolute;top:-20px;left:50%;width:15px;height:42px;margin-left:-8px;border-radius:4px;background:var(--mango);z-index:2}
+.w .g{display:block;position:relative;aspect-ratio:1/1.12;overflow:hidden;background:#8ad9d6}
+.w .s{position:absolute;inset:0;background:linear-gradient(150deg,#27405a,#142a40);opacity:.62;transition:opacity 2.4s}
+.w[aria-pressed=true] .s{opacity:0}
+.w .t{display:block;margin-top:14px;font:25px/1.12 "Caveat Brush",cursive;min-height:3.36em}
+@media(max-width:940px){#row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#row{grid-template-columns:minmax(0,1fr);gap:46px}.w{width:min(300px,88%)}.w:nth-child(even){justify-self:end}.w .t{min-height:0}}
+</style>
+<section id="pics">
+<div data-l="2"></div>
+<div class="in"><h2>More of this in 2027</h2><p>Rooftops now, beaches next. Tap a photo to develop it.</p>
+<div id="row"></div></div>
+</section>
+
+<style>
+#wash{position:relative;overflow:hidden;background:var(--sand);color:var(--ink);padding:clamp(48px,7vw,92px) 0 190px}
+#wash .in{position:relative;z-index:2}#wash .in>p{margin-top:12px;font-size:19px}
+#words{display:flex;flex-wrap:wrap;gap:14px clamp(24px,5vw,64px);margin-top:34px;align-items:center}
+#words button{font:clamp(34px,5.4vw,62px)/1.15 "Caveat Brush",cursive;color:#a0632a;text-shadow:0 2px 0 #fff3d6;min-height:48px;transform:rotate(var(--r));transition:opacity .5s .55s}
+#words button:hover{color:#7d4715}#words button:disabled{opacity:0;cursor:default}
+#say{margin-top:26px;font-weight:600;min-height:52px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+#again{text-decoration:underline;font-weight:700;min-height:44px}
+.wave{position:absolute;left:0;width:100%;top:calc(100% - 150px);height:130%;pointer-events:none}
+.wave svg{display:block;width:100%;height:80px;margin-bottom:-1px}.wave i{display:block;height:100%;background:#4cc7c5}
+.wave.go{z-index:3;animation:wash 1.9s ease-in-out}
+@keyframes wash{45%,52%{transform:translateY(-66%)}}
+</style>
+<section id="wash"><div class="in">
+<h2>Written in the sand</h2><p>These stay in 2026. Tap one and let the sea have it.</p>
+<div id="words"></div>
+<div id="say"><span id="left" role="status">6 left for the tide.</span><button id="again" hidden>Write them again</button></div>
+</div>
+<div class="wave" id="wave"><svg viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c150-50 260 30 420 4s250-50 420-8 240 20 360-10v54H0z" fill="#fffaf0"/><path d="M0 58c150-50 260 30 420 4s250-50 420-8 240 20 360-10v36H0z" fill="#4cc7c5"/></svg><i></i></div>
+</section>
+
+<style>
+#land{background:var(--mango);color:var(--ink)}
+#land .big{position:relative;height:clamp(300px,60vw,660px);overflow:hidden;background:#ff9d6c}
+#land .in{padding:clamp(42px,6vw,84px) 0 clamp(80px,8vw,110px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px clamp(28px,6vw,90px)}
+#land p{font-size:clamp(18px,2vw,21px)}#land p+p{margin-top:14px}
+#land b{display:block;margin:20px 0 26px;font:30px/1.1 "Caveat Brush",cursive}
+@media(max-width:760px){#land .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="land">
+<div class="big" data-p="5"></div>
+<div class="in"><h2>First sunrise of 2027</h2>
+<div><p>I hope this year gives you loud music, warm water and people who know all the words. I hope the good nights run late and the hard days end early.</p>
+<p>You make any party better by turning up to it. Have a brilliant year<span data-n=", "></span>.</p>
+<b id="from"></b>
+<button class="btn" id="fire">Launch fireworks</button></div></div>
+</section>
+<button class="btn" id="mini" hidden>Stop the music</button>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+/* ---- Personal details: edit here ---- */
+const NAME='', FROM='From Ayan';
+/* file = photo path, pos = which part stays in view when cropped */
+const PHOTOS=[
+ {file:'photos/pass.jpg',pos:'50% 40%',alt:'The guest of honour smiling over her shoulder on a rooftop at night'},
+ {file:'photos/one.jpg',pos:'50% 40%',alt:'On a rooftop with the lit-up city behind',say:'Rooftops with this kind of view'},
+ {file:'photos/two.jpg',pos:'50% 40%',alt:'Looking out over the city lights',say:'Winter nights worth the big jacket'},
+ {file:'photos/three.jpg',pos:'50% 40%',alt:'Looking back over one shoulder',say:'Looking back, but only for the photo'},
+ {file:'photos/four.jpg',clip:'photos/four.mp4',pos:'50% 40%',alt:'Leaning on a window with the city reflected in it',say:'Window seats you refuse to give up'},
+ {file:'',alt:'Sunrise over the sea with 2027 written in the sand'}];
+const MIDNIGHT=Date.parse('2027-01-01T00:00:00+05:30');
+const $=i=>document.getElementById(i),all=s=>document.querySelectorAll(s),B=document.body;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+for(const e of all('[data-n]'))e.textContent=NAME?e.dataset.n+NAME:(e.dataset.d||'');
+$('from').textContent=FROM;
+
+/* string lights */
+const LC=['#ffb52e','#ff5a8f','#fffaf0','#6fe0dc'];
+for(const e of all('[data-l]')){let c='';for(let i=0;i<24;i++){const X=25+i*50,t=(X%400)/400,y=14+4*46*t*(1-t);c+=`<path d="M${X} ${y-3}v10" stroke="#1d1238" stroke-width="6"/><circle cx="${X}" cy="${y+15}" r="9" fill="${LC[i%4]}"/>`}
+ e.innerHTML=`<svg class="lights" viewBox="0 0 1200 90" aria-hidden="true"><path d="M0 14Q200 106 400 14T800 14" fill="none"/><path d="M0 14Q200 106 400 14Q600 106 800 14Q1000 106 1200 14" fill="none" stroke="#1d1238" stroke-width="3"/>${c}</svg>`}
+
+/* palms and dancers */
+const frond=(a,l,c)=>`<path transform="rotate(${a})" d="M0 0C${l*.3} ${-l*.34} ${l*.75} ${-l*.26} ${l} ${l*.16}C${l*.7} ${-l*.04} ${l*.35} ${-l*.02} 0 0z" fill="${c}"/>`;
+const palm=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${f*s} ${s})"><path d="M-12 0C-4-90 14-170 58-236l12 8C34-160 20-90 14 0z" fill="#6b3a25"/><path d="M4 0C10-90 26-166 64-232l6 4C34-160 20-90 14 0z" fill="#8f5434"/><g transform="translate(64 -234)">${[[-200,120],[-165,130],[-125,112],[-60,112],[-22,130],[14,122]].map(([a,l],i)=>frond(a,l,i%2?'#0d6b5c':'#138a6f')).join('')}<circle cx="-7" cy="9" r="10" fill="#6b3a25"/><circle cx="10" cy="11" r="10" fill="#4f2918"/></g></g>`;
+$('palms').innerHTML=palm(330,330,1,-1)+palm(880,326,.94,1)+palm(66,372,1.05,1);
+const MOVES=['M0-62-24-92-14-122M0-62 26-88 22-120M0-28-16 0-14 30M0-28 15-2 20 30','M0-62-28-58-40-86M0-62 24-90 38-112M0-28-20-6-34 20M0-28 12 0 12 30','M0-62-20-94-34-116M0-62 28-54 44-76M0-28-14 0-20 30M0-28 20-10 36 12','M0-62-26-84-8-112M0-62 26-84 8-112M0-28-14 0-18 30M0-28 14 0 18 30'];
+$('crew').innerHTML=[[400,360,0,'#ff5a8f','#7a4630'],[472,376,1,'#fffaf0','#5a3222'],[532,350,3,'#12a9ac','#8f5a3c'],[676,350,2,'#ffb52e','#5a3222'],[738,376,0,'#12a9ac','#7a4630'],[808,358,3,'#ff5a8f','#5a3222']].map(([x,y,m,c,k])=>`<g transform="translate(${x} ${y})"><g class="d"><path d="${MOVES[m]}" stroke="${k}" stroke-width="9"/><path d="M0-60V-26" stroke="${c}" stroke-width="22"/><circle cy="-88" r="13" fill="${k}"/><path d="M-13-90a13 13 0 0 1 26 0c-8-5-18-5-26 0z" fill="#1d1238"/></g></g>`).join('');
+
+/* photo slots */
+const scene=(i,wide)=>{const w=wide?1200:300,h=wide?620:360,s=wide?2:1;
+ const c=[['#ff8a6b','#ffd98a'],['#a0447f','#ff9d7c'],['#59c5e8','#e2f7f4'],['#24508a','#ff8fa8'],['#ff7a59','#ffd23e'],['#ff7a86','#ffd98a']][i];
+ return `<svg class="view" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${PHOTOS[i].alt}"><defs><linearGradient id="g${i}" x2="0" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="M0 0h${w}v${h}H0z" fill="url(#g${i})"/><circle cx="${w/2}" cy="${h*.56}" r="${46*s}" fill="#fff0c4"/><path d="M0 ${h*.58}h${w}v${h}H0z" fill="#12a9ac"/><path d="M${w*.42} ${h*.62}h${w*.16}M${w*.45} ${h*.67}h${w*.1}" stroke="#fff0c4" stroke-width="${4*s}" stroke-linecap="round"/><path d="M0 ${h*.76}q${w*.25} ${-h*.07} ${w*.5} 0t${w*.5} 0V${h}H0z" fill="#ffdfa6"/><text x="${w/2}" y="${h*.955}" text-anchor="middle" font-family="Caveat Brush,cursive" font-size="${wide?120:60}" fill="#a0632a">2027</text></svg>`};
+$('row').innerHTML=[-2.5,1.8,-1.2,2.6].map((r,i)=>`<button class="w" aria-pressed="false" style="--r:${r}deg"><span class="g"><span data-p="${i+1}"></span><span class="s"></span></span><span class="t"></span></button>`).join('');
+all('.w .t').forEach((e,i)=>e.textContent=PHOTOS[i+1].say);
+for(const e of all('[data-p]')){const i=+e.dataset.p,p=PHOTOS[i];if(!p.file){e.innerHTML=scene(i,i===5);continue}
+ const m=p.clip?document.createElement('video'):new Image;m.className='view';m.style.objectPosition=p.pos;
+ if(p.clip){m.muted=m.loop=m.playsInline=true;m.setAttribute('muted','');m.setAttribute('playsinline','');m.preload='auto';m.poster=p.file;m.src=p.clip;m.setAttribute('aria-label',p.alt)}else{m.alt=p.alt;m.src=p.file}
+ e.append(m)}
+for(const b of all('.w'))b.onclick=()=>{const up=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',up);const v=b.querySelector('video');if(v&&!calm)up?v.play().catch(()=>{}):v.pause()};
+
+/* fireworks: the loop only runs while there are sparks */
+const cv=$('fx'),x=cv.getContext('2d'),COL=['#ffb52e','#ff5a8f','#fffaf0','#6fe0dc','#ffd98a'];
+let P=[],run=0,last=0;
+const tick=t=>{const d=Math.max(0,Math.min((t-last)/16.7,3));last=t;x.clearRect(0,0,innerWidth,innerHeight);
+ P=P.filter(p=>p.l>0);x.lineWidth=2.6;x.lineCap='round';
+ for(const p of P){const ox=p.x,oy=p.y;p.u*=.975**d;p.v=p.v*.975**d+.045*d;p.x+=p.u*d;p.y+=p.v*d;p.l-=.0125*d;x.globalAlpha=Math.max(p.l,0);x.strokeStyle=p.k;x.beginPath();x.moveTo(ox-p.u*2,oy-p.v*2);x.lineTo(p.x,p.y);x.stroke()}
+ x.globalAlpha=1;if(P.length)requestAnimationFrame(tick);else{run=0;x.clearRect(0,0,innerWidth,innerHeight)}};
+const burst=(X,Y)=>{const k=COL[Math.random()*5|0],k2=COL[Math.random()*5|0],n=70,f=Math.random()*2+3.4;
+ for(let i=0;i<n;i++){const a=i/n*6.283,v=f*(i%2?1:.6)*(.9+Math.random()*.2);P.push({x:X,y:Y,u:Math.cos(a)*v,v:Math.sin(a)*v,l:1,k:i%2?k:k2})}
+ if(!run){run=1;last=performance.now();requestAnimationFrame(tick)}};
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;x.setTransform(d,0,0,d,0,0)};
+const show=n=>{if(calm)return;for(let i=0;i<n;i++)setTimeout(()=>burst(innerWidth*(.12+Math.random()*.76),innerHeight*(.1+Math.random()*.4)),i*260)};
+addEventListener('resize',size);size();
+$('fire').onclick=()=>show(9);
+$('top').addEventListener('click',e=>{if(!e.target.closest('button,.pass')&&!calm)burst(e.clientX,e.clientY)});
+
+/* words in the sand */
+const WORDS=['Overthinking','Old grudges','47 open tabs','Sunday dread','“I’ll start Monday”','Leaving the party early'];
+$('words').innerHTML=WORDS.map((w,i)=>`<button style="--r:${[-3,2,-1,3,-2,1][i]}deg">${w}</button>`).join('');
+const count=()=>{const n=all('#words button:enabled').length;$('left').textContent=n?`${n} left for the tide.`:'All gone. The beach is yours.';$('again').hidden=n>0;return n};
+for(const b of all('#words button'))b.onclick=()=>{b.disabled=true;const w=$('wave');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');if(!count())setTimeout(()=>show(5),1500)};
+$('wave').onanimationend=()=>$('wave').classList.remove('go');
+$('again').onclick=()=>{for(const b of all('#words button'))b.disabled=false;count()};
+
+/* music: an original loop made by the browser, no audio file */
+let A,out,noise,timer=0,step=0,next=0;
+const S=60/116/4,hz=n=>440*2**((n-69)/12);
+const CH=[[57,60,64],[53,57,60],[60,64,67],[55,59,62]],BASS=[33,29,36,31];
+const TUNE=[76,0,0,74,0,0,72,0,0,0,69,0,72,0,74,0, 72,0,0,69,0,0,67,0,0,0,69,0,0,0,0,0, 76,0,0,79,0,0,76,0,0,0,74,0,72,0,74,0, 74,0,0,71,0,0,74,0,0,0,67,0,69,0,71,0];
+const tone=(t,f,type,v,len)=>{const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len+.02);return o};
+const hiss=(t,v,len,f)=>{const s=A.createBufferSource(),q=A.createBiquadFilter(),g=A.createGain();s.buffer=noise;q.type='highpass';q.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(q).connect(g).connect(out);s.start(t);s.stop(t+len)};
+const play=(n,t)=>{const s=n%16,bar=(n>>4)%4,full=n>=32;
+ if(s%4===0){const o=tone(t,150,'sine',.8,.28);o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(44,t+.11);setTimeout(()=>B.classList.toggle('beat'),Math.max(0,(t-A.currentTime)*1000))}
+ if(s%4===2)hiss(t,.14,.06,7500);if(s===4||s===12)hiss(t,.22,.14,1600);
+ if([0,3,6,10,13].includes(s))for(const c of CH[bar])tone(t,hz(c),'triangle',.1,.26);
+ if([0,3,6,10].includes(s))tone(t,hz(BASS[bar]),'sawtooth',.13,.24);
+ const m=TUNE[n%64];if(full&&m){tone(t,hz(m),'sine',.2,.4);tone(t,hz(m+12),'sine',.05,.15)}};
+const pump=()=>{while(next<A.currentTime+.15){play(step++,next);next+=S}};
+const stop=()=>{clearInterval(timer);timer=0;A?.suspend();B.classList.remove('on','beat');$('mini').hidden=true;$('party').textContent='Start the party'};
+const start=()=>{show(6);try{
+ if(!A){A=new(window.AudioContext||window.webkitAudioContext);const c=A.createDynamicsCompressor();out=A.createGain();out.gain.value=.5;out.connect(c).connect(A.destination);noise=A.createBuffer(1,A.sampleRate*.3,A.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ A.resume();step=0;next=A.currentTime+.06;timer=setInterval(pump,40)}catch(e){timer=1}
+ B.classList.add('on');$('mini').hidden=false;$('party').textContent='Stop the music'};
+$('party').onclick=()=>timer?stop():start();$('mini').onclick=stop;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)stop()});
+
+/* countdown to midnight in India */
+let was=null;
+const clock=()=>{const s=Math.ceil((MIDNIGHT-Date.now())/1000),z=n=>String(n).padStart(2,'0');
+ if(s>0)$('clock').textContent=`${z(Math.floor(s/3600))}:${z(Math.floor(s/60)%60)}:${z(s%60)}`;
+ else{$('lab').textContent='The party is on';$('clock').textContent='It’s 2027!';show(was>0?16:4)}
+ was=s;if(s>0)setTimeout(clock,250)};
+clock();
+}
+</script>
+</body>
+</html>
